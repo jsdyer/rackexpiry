@@ -1,11 +1,14 @@
 {
   "id": "rackexpiry",
   "title": "Rack Expiry",
-  "description": "Match your software inventory to support windows and compare installed application releases.",
+  "description": "Check when support ends for a software version, compare server deadlines and track app releases privately.",
   "category": "projects",
   "tags": [
     "software",
     "homelab",
+    "end of life",
+    "PHP",
+    "Ubuntu",
     "support",
     "inventory"
   ],

@@ -1,7 +1,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import tempfile,shutil,threading,json
+import os,tempfile,shutil,threading,json
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -11,9 +11,25 @@ with tempfile.TemporaryDirectory() as d:
  server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=d));threading.Thread(target=server.serve_forever,daemon=True).start()
  try:
   with sync_playwright() as p:
-   browser=p.chromium.launch();page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"));page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.goto(f'http://127.0.0.1:{server.server_port}/rackexpiry/');page.wait_for_function("document.querySelector('#product').options.length > 10")
    page.set_viewport_size({'width':390,'height':844});assert page.locator('#example').bounding_box()['y']<600
+   page.set_viewport_size({'width':320,'height':800})
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+   assert 'PHP 8.5' in page.locator('#preview').inner_text()
+   page.get_by_role('button',name='Ubuntu 22.04').click()
+   assert page.locator('#browse').input_value()=='ubuntu'
+   assert '22.04' in page.locator('#short-result').inner_text()
+   page.locator('#product').select_option('php')
+   page.locator('#cycle').select_option('8.5')
+   assert page.locator('#version').input_value()=='8.5'
+   page.locator('#version').fill('8.5.1')
+   assert page.locator('#cycle').input_value()=='8.5'
+   page.locator('#asof').fill('2040-01-01')
+   assert 'Support ended' in page.locator('#preview').inner_text()
+   page.locator('#version').fill('unknown')
+   assert 'No matching release' in page.locator('#preview').inner_text()
+   assert page.locator('#total').inner_text()=='0'
    page.locator('#example').click();assert page.locator('#total').inner_text()=='5'
    assert page.locator('#queue-title').evaluate('node => node === document.activeElement')
    page.set_viewport_size({'width':1440,'height':1000})

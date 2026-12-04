@@ -3,13 +3,20 @@
 Private software inventory and support-window planner. Live: https://coolcode.ca/rackexpiry/
 
 <!-- coolcode:guide -->
+Choose **Ubuntu 22.04** or pick your own software and release family. The result shows the last recorded day of standard support and the time left on your chosen date. A full version such as PHP 8.5.1 uses its family's schedule. Check your provider for different coverage.
+
+To compare several systems, try the five-system example or add versions under your own labels. Save the list on this device or export it. Inventory details stay in your browser. **Track app releases** compares installed versions with a separate list of recent releases.
+<!-- /coolcode:guide -->
+
+## Inventory and support evidence
+
 Add an asset label, software product and installed version. Rack Expiry matches the longest numeric release cycle from a saved endoflife.date catalogue, then sorts support-ended and upcoming deadlines first. Choose an assessment date, inspect the release reference, and export results as CSV. Imports accept simple three-column CSV (asset,product,version) or a JSON array; exported CSV files include evidence columns and can be imported again using their named inventory fields. CSV prefixes formula-leading cells for spreadsheet safety, which can alter labels on reimport; choose **Save inventory JSON** for a lossless backup and exact roundtrip.
 
 Inventory stays in memory until **Save on this device**; only that explicit action writes namespaced local storage. No inventory fields are uploaded. The example stack is illustrative. Standard upstream support, active support and extended support differ: purchased entitlements and distribution backports must be checked separately. Unknown versions stay unknown. Numeric prefix matching requires an entirely numeric installed version; nonnumeric release-cycle names match exactly, ignoring case. Prerelease or malformed suffixes are not treated as stable releases. A support deadline is not proof of an exploitable vulnerability. Upstream deadline dates are the last supported day (the status changes the following day). Boolean-only statuses with no known end date are used only on the catalogue check date, so historical or future assessments remain unknown instead of inventing coverage. The API’s `isMaintained` flag can include extended support and is not used to infer standard support.
 
 The selected product catalogue refreshes Mondays at 10:43 UTC. Changed catalogues are retained as immutable compressed JSON archives with hashes, dates and a change feed; a first capture is a baseline, not retroactive history. The public app works from the last validated saved snapshot. No API key is needed.
 Exact installed versions are now compared with each matched branch’s recorded latest version. A separate application release watch covers configurable public GitHub projects, with local-only saved installed versions and a weekly RSS feed. Release observations do not establish support, compatibility or vulnerability status.
-<!-- /coolcode:guide -->
+
 
 ## Source and licence
 
