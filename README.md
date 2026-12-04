@@ -3,9 +3,7 @@
 Private software inventory and support-window planner. Live: https://coolcode.ca/rackexpiry/
 
 <!-- coolcode:guide -->
-Choose **Ubuntu 22.04** or pick your own software and release family. The result shows the last recorded day of standard support and the time left on your chosen date. A full version such as PHP 8.5.1 uses its family's schedule. Check your provider for different coverage.
-
-To compare several systems, try the five-system example or add versions under your own labels. Save the list on this device or export it. Inventory details stay in your browser. **Track app releases** compares installed versions with a separate list of recent releases.
+Try Ubuntu 22.04 or enter a version such as PHP 8.5.1 to see when standard support ends. Change the date to plan ahead. For several servers, load the five-system example or add your own labels. Your list stays in this browser.
 <!-- /coolcode:guide -->
 
 ## Inventory and support evidence
