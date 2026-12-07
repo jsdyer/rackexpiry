@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-11-30T23:40:34Z",
+  "checked_at": "2026-12-07T12:54:06Z",
   "records": [
     {
       "id": "pihole",
@@ -56,10 +56,10 @@
       "id": "uptime-kuma",
       "name": "Uptime Kuma",
       "repository": "louislam/uptime-kuma",
-      "version": "2.5.12",
-      "published_at": "2026-11-17T15:26:08Z",
-      "release_id": 448806508,
-      "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.12",
+      "version": "2.5.13",
+      "published_at": "2026-12-01T06:39:09Z",
+      "release_id": 464367470,
+      "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13",
       "source": "https://api.github.com/repos/louislam/uptime-kuma/releases/latest"
     }
   ],
@@ -129,6 +129,17 @@
       "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.12",
       "source": "https://api.github.com/repos/louislam/uptime-kuma/releases/latest",
       "first_observed_at": "2026-11-26T04:49:11Z"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "repository": "louislam/uptime-kuma",
+      "version": "2.5.13",
+      "published_at": "2026-12-01T06:39:09Z",
+      "release_id": 464367470,
+      "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13",
+      "source": "https://api.github.com/repos/louislam/uptime-kuma/releases/latest",
+      "first_observed_at": "2026-12-07T12:54:06Z"
     }
   ],
   "note": "GitHub latest published non-prerelease releases for configured projects; may differ from distribution packages. First observation is not release time."
