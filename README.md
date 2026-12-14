@@ -3,7 +3,7 @@
 Private software inventory and support-window planner. Live: https://coolcode.ca/rackexpiry/
 
 <!-- coolcode:guide -->
-Try Ubuntu 22.04 or enter a version such as PHP 8.5.1 to see when standard support ends. Change the date to plan ahead. For several servers, load the five-system example or add your own labels. Your list stays in this browser.
+Try Ubuntu 22.04 or enter a version such as PHP 8.5.1 to see when standard support ends. Change the date to plan ahead. For several servers, load the five-system example or add your own labels. Your list stays in this browser. Filter the inventory and choose Export support deadlines to download selected release dates without asset labels.
 <!-- /coolcode:guide -->
 
 ## Inventory and support evidence
@@ -15,6 +15,12 @@ Inventory stays in memory until **Save on this device**; only that explicit acti
 The selected product catalogue refreshes Mondays at 10:43 UTC. Changed catalogues are retained as immutable compressed JSON archives with hashes, dates and a change feed; a first capture is a baseline, not retroactive history. The public app works from the last validated saved snapshot. No API key is needed.
 Exact installed versions are now compared with each matched branch’s recorded latest version. A separate application release watch covers configurable public GitHub projects, with local-only saved installed versions and a weekly RSS feed. Release observations do not establish support, compatibility or vulnerability status.
 
+
+## Calendar snapshots
+
+Open **Export support deadlines** under the inventory filter. Only matching systems with a known upstream date and a recognized standard milestone are eligible. Review the exceptions separately. Extended, unfamiliar or undated milestones and unknown assessments are withheld. The app never estimates backports or contract coverage. Changing the inventory, assessment or filter resets the selection.
+
+Each selected product and cycle yields one all-day calendar event on its final support date, even if several systems use that cycle. Known past dates are included. Optional alerts appear only when their trigger date is still ahead in UTC. The local file includes the source URL, catalogue check and export date. It omits server labels and installation details, but product families can still reveal software choices. Check the file before importing it into a shared calendar. This is a one-time export. Replace old entries when dates change.
 
 ## Source and licence
 

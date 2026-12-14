@@ -32,6 +32,21 @@ with tempfile.TemporaryDirectory() as d:
    assert page.locator('#total').inner_text()=='0'
    page.locator('#example').click();assert page.locator('#total').inner_text()=='5'
    assert page.locator('#queue-title').evaluate('node => node === document.activeElement')
+   page.locator('#deadline-panel summary').click()
+   assert 'unknown-appliance' in page.locator('#deadline-list').inner_text()
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+   checks=page.locator('#deadline-items input')
+   assert checks.count()>=2
+   checks.first.uncheck()
+   page.locator('#advance').select_option('7')
+   with page.expect_download() as calendar:page.locator('#download-calendar').click()
+   content=Path(calendar.value.path()).read_text()
+   assert content.count('BEGIN:VEVENT')==checks.count()-1
+   assert 'Example' not in content and 'unknown-appliance' not in content
+   assert 'URL:https://endoflife.date/' in content
+   page.locator('#filter').select_option('unknown')
+   assert page.locator('#download-calendar').is_disabled()
+   page.locator('#filter').select_option('all')
    page.set_viewport_size({'width':1440,'height':1000})
    page.locator('#asset').fill('<img src=x onerror=alert(1)>');page.locator('#product').select_option('php');page.locator('#version').fill('8.5');page.locator('#add button').click();assert page.locator('.item').count()==6;assert page.locator('img').count()==0
    page.locator('#asset').fill('@rack, \"one\"');page.locator('#add button').click();assert page.locator('#total').inner_text()=='7'
@@ -41,7 +56,7 @@ with tempfile.TemporaryDirectory() as d:
    assert download.value.suggested_filename.endswith('.csv')
    with page.expect_download() as backup:page.locator('#export-json').click()
    assert backup.value.suggested_filename.endswith('.json');payload=Path(backup.value.path()).read_text();assert any(r['asset']=='@rack, \"one\"' for r in json.loads(payload))
-   page.locator('#clear').click();page.locator('summary').click();page.locator('#bulk').fill(payload);page.locator('#import').click();assert page.locator('#total').inner_text()=='7'
+   page.locator('#clear').click();page.locator('.editor summary').click();page.locator('#bulk').fill(payload);page.locator('#import').click();assert page.locator('#total').inner_text()=='7'
    page.locator('#asof').fill('2040-01-01');page.locator('#asset').fill('Date-free branch');page.locator('#product').select_option('proxmox-ve');page.locator('#version').fill('9');page.locator('#add button').click();assert 'Support status unknown at assessment date' in page.locator('#inventory').inner_text()
    page.wait_for_function("document.querySelectorAll('#release-rows tr').length >= 6")
    release_input=page.locator('#release-rows input').first

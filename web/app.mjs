@@ -1,3 +1,4 @@
+import {calendarPlan,calendarFile} from './calendar.mjs';
 import {validateRows,assess,parseInventory,csv,inventoryJson,releaseStatus} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const key='coolcode:rackexpiry:inventory';let records=[],inventory=[];
@@ -6,7 +7,35 @@ function notice(t){$('notice').textContent=t;}
 function download(name,type,text){const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function scored(){return inventory.map((r,i)=>({...r,index:i,productInfo:records.find(p=>p.id===r.product),...assess(records.find(p=>p.id===r.product),r.version,$('asof').value,window.checkedAt)})).sort((a,b)=>a.rank-b.rank||(a.days??Infinity)-(b.days??Infinity));}
 function datum(parent,label,value){const d=el('div');d.append(el('span',label),el('b',value));parent.append(d);}
-function render(){const rows=scored();$('queue-title').textContent='Your inventory deadlines'+($('asof').value?' · '+$('asof').value:' · choose a date above');$('example').textContent=rows.length?'View your inventory ('+rows.length+')':'Try a five-system example';$('total').textContent=rows.length;for(const k of ['ended','due','unknown'])$(k).textContent=rows.filter(r=>r.tone===k).length;$('inventory').replaceChildren();const visible=rows.filter(r=>$('filter').value==='all'||r.tone===$('filter').value);$('empty').hidden=visible.length>0;$('empty').textContent=rows.length?'No systems match this filter.':'Add a system, import an inventory, or load the example stack to see your upgrade queue.';for(const r of visible){const article=el('article',undefined,'item'),body=el('div'),remove=el('button','×','remove');remove.setAttribute('aria-label','Remove '+r.asset+' '+r.product);remove.onclick=()=>{inventory.splice(r.index,1);render();};body.append(el('span',r.status,'badge '+r.tone),el('h3',r.asset),el('p',(r.productInfo?.name||r.product)+' · '+r.version));const data=el('div',undefined,'item-data');datum(data,'MATCHED CYCLE',r.release?.name||'Not found');datum(data,'STANDARD SUPPORT THROUGH',r.release?.eolFrom?.slice(0,10)||'Date not published');datum(data,'LATEST ON BRANCH',r.release?.latest?.name||'Unknown');datum(data,'VERSION COMPARISON',releaseStatus(r.version,r.release?.latest?.name));body.append(data);body.append(el('p','Release comparison uses the recorded catalogue, checked '+window.checkedAt.slice(0,10)+', independently of the support assessment date. A cycle such as 8.5 is not an exact installed version.','small'));if(r.release&&!r.release.eolFrom){body.append(el('p','No standard-support deadline is published. A date-free status applies only to the catalogue check date: '+window.checkedAt.slice(0,10)+'.','small'));}if(r.release?.eoesFrom){body.append(el('p','Extended support date: '+r.release.eoesFrom.slice(0,10)+' — entitlement not checked.','small'));}if(r.productInfo){const a=el('a','Source & vendor policy ↗');a.href='https://endoflife.date/'+r.product;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}article.append(body,remove);$('inventory').append(article);}}
+function renderCalendar(visible) {
+  const {events,review}=calendarPlan(visible);
+  $('deadline-panel').hidden=!visible.length;
+  $('deadline-items').replaceChildren();
+  $('deadline-list').replaceChildren();
+  $('deadline-review').hidden=!review.length;
+  const selected=new Set(events);
+  const update=()=>{
+    $('deadline-count').textContent='· '+selected.size+' of '+events.length+' dates'+(review.length?' · '+review.length+' to review':'');
+    $('download-calendar').disabled=!selected.size;
+  };
+  for (const item of events) {
+    const label=el('label'),box=el('input');
+    box.type='checkbox';box.checked=true;
+    box.onchange=()=>{if(box.checked)selected.add(item);else selected.delete(item);update();};
+    label.append(box,el('span',item.date+' · '+item.title+(item.count>1?' ('+item.count+' entries)':'')));
+    $('deadline-items').append(label);
+  }
+  for (const entry of review) {
+    $('deadline-list').append(el('li',entry.label+' · '+entry.product+' '+entry.version+' — '+entry.reason));
+  }
+  update();
+  $('download-calendar').onclick=()=>{
+    const includes=events.filter(e=>selected.has(e));
+    if (includes.length) download('support-deadlines.ics','text/calendar;charset=utf-8',
+      calendarFile(includes,window.checkedAt,Number($('advance').value)));
+  };
+}
+function render(){const rows=scored();$('queue-title').textContent='Your inventory deadlines'+($('asof').value?' · '+$('asof').value:' · choose a date above');$('example').textContent=rows.length?'View your inventory ('+rows.length+')':'Try a five-system example';$('total').textContent=rows.length;for(const k of ['ended','due','unknown'])$(k).textContent=rows.filter(r=>r.tone===k).length;$('inventory').replaceChildren();const visible=rows.filter(r=>$('filter').value==='all'||r.tone===$('filter').value);$('empty').hidden=visible.length>0;$('empty').textContent=rows.length?'No systems match this filter.':'Add a system, import an inventory, or load the example stack to see your upgrade queue.';renderCalendar(visible);for(const r of visible){const article=el('article',undefined,'item'),body=el('div'),remove=el('button','×','remove');remove.setAttribute('aria-label','Remove '+r.asset+' '+r.product);remove.onclick=()=>{inventory.splice(r.index,1);render();};body.append(el('span',r.status,'badge '+r.tone),el('h3',r.asset),el('p',(r.productInfo?.name||r.product)+' · '+r.version));const data=el('div',undefined,'item-data');datum(data,'MATCHED CYCLE',r.release?.name||'Not found');datum(data,'STANDARD SUPPORT THROUGH',r.release?.eolFrom?.slice(0,10)||'Date not published');datum(data,'LATEST ON BRANCH',r.release?.latest?.name||'Unknown');datum(data,'VERSION COMPARISON',releaseStatus(r.version,r.release?.latest?.name));body.append(data);body.append(el('p','Release comparison uses the recorded catalogue, checked '+window.checkedAt.slice(0,10)+', independently of the support assessment date. A cycle such as 8.5 is not an exact installed version.','small'));if(r.release&&!r.release.eolFrom){body.append(el('p','No standard-support deadline is published. A date-free status applies only to the catalogue check date: '+window.checkedAt.slice(0,10)+'.','small'));}if(r.release?.eoesFrom){body.append(el('p','Extended support date: '+r.release.eoesFrom.slice(0,10)+' — entitlement not checked.','small'));}if(r.productInfo){const a=el('a','Source & vendor policy ↗');a.href='https://endoflife.date/'+r.product;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}article.append(body,remove);$('inventory').append(article);}}
 function catalogue(){const p=records.find(p=>p.id===$('browse').value);$('cycles').replaceChildren();if(!p)return;$('catalogue-info').textContent=(p.labels.eoas||'Active support')+' and '+(p.labels.eol||'standard end of life')+' are source-defined milestones. Latest branch version is not automatically a compatible upgrade.';for(const r of p.releases){const tr=el('tr');for(const text of [r.name+(r.isLts?' · LTS':''),r.releaseDate||'Unknown',r.eoasFrom?.slice(0,10)||'Not published',r.eolFrom?.slice(0,10)||(r.isEol===true?'Ended · date unknown':'Not published'),r.latest?.name||'Unknown'])tr.append(el('td',text));$('cycles').append(tr);}}
 function preview(){
   const p=records.find(p=>p.id===$('product').value);

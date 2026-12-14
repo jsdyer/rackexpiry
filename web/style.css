@@ -29,3 +29,12 @@
 .mobile-result{display:none}#preview{scroll-margin-top:1rem}header{flex-wrap:wrap;gap:.4rem}
 @media(min-width:851px){#add button{width:auto;margin:0}}
 @media(max-width:850px){.mobile-result{display:block;background:#edf1e2;padding:.65rem;margin-bottom:1rem;font-weight:650;overflow-wrap:anywhere}}
+
+#deadline-panel{background:#fffef7;border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px;overflow-wrap:anywhere}
+#deadline-panel p,#deadline-review,#deadline-panel label{font-size:14px}
+#deadline-panel summary{font-size:16px;color:var(--green)}
+#deadline-items label{display:flex;align-items:center;gap:.7rem;padding:10px 0;margin:0;border-bottom:1px solid var(--line);cursor:pointer}
+#deadline-items input{width:19px;height:19px;flex:none;accent-color:var(--green)}
+#deadline-items,#deadline-list{max-height:18rem;overflow:auto}
+#deadline-review{margin-top:16px}
+#download-calendar:disabled{opacity:.58;cursor:default}
