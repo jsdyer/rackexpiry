@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T12:50:59Z",
+  "checked_at": "2026-12-28T21:07:31Z",
   "records": [
     {
       "id": "pihole",
@@ -16,10 +16,10 @@
       "id": "gitea",
       "name": "Gitea",
       "repository": "go-gitea/gitea",
-      "version": "v28.5.0",
-      "published_at": "2026-12-17T22:56:55Z",
-      "release_id": 487142545,
-      "url": "https://github.com/go-gitea/gitea/releases/tag/v28.5.0",
+      "version": "v29.0.0",
+      "published_at": "2026-12-28T16:25:28Z",
+      "release_id": 501143974,
+      "url": "https://github.com/go-gitea/gitea/releases/tag/v29.0.0",
       "source": "https://api.github.com/repos/go-gitea/gitea/releases/latest"
     },
     {
@@ -184,6 +184,17 @@
       "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
       "source": "https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest",
       "first_observed_at": "2026-12-21T12:57:02Z"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "repository": "go-gitea/gitea",
+      "version": "v29.0.0",
+      "published_at": "2026-12-28T16:25:28Z",
+      "release_id": 501143974,
+      "url": "https://github.com/go-gitea/gitea/releases/tag/v29.0.0",
+      "source": "https://api.github.com/repos/go-gitea/gitea/releases/latest",
+      "first_observed_at": "2026-12-28T21:07:31Z"
     }
   ],
   "note": "GitHub latest published non-prerelease releases for configured projects; may differ from distribution packages. First observation is not release time."
